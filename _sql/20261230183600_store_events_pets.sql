@@ -1,3 +1,4 @@
+-- Registro do SQL já aplicado em produção em 30/12/2026. Não executar novamente.
 -- New public page and one comparison event per example. No changes to grants or read policies.
 alter table public.store_events
   drop constraint store_events_page_check,
