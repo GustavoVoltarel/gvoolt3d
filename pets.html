@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Miniaturas de pets por encomenda | GVolt 3D</title>
+  <meta name="description" content="Transforme fotos do seu cão ou gato em uma miniatura personalizada de cerca de 13 cm, impressa em 3D e pintada à mão. Compare as peças e peça um orçamento.">
+  <meta name="theme-color" content="#080e15">
+  <link rel="canonical" href="https://gvolt3d.com.br/pets.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://gvolt3d.com.br/pets.html">
+  <meta property="og:title" content="Seu pet em miniatura | GVolt 3D">
+  <meta property="og:description" content="Veja como as fotos viram miniaturas personalizadas e pintadas à mão.">
+  <meta property="og:image" content="https://gvolt3d.com.br/assets/pets/dupla.webp">
+  <meta property="og:image:alt" content="Miniaturas de Snoop e Apolo em bases com os nomes em dourado">
+  <link rel="icon" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@500;600;700;800&amp;family=Rajdhani:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="cyberpunk.css">
+  <link rel="stylesheet" href="gvolt-growth.css">
+  <link rel="stylesheet" href="pets.css">
+  <script defer src="pets.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="config.js"></script>
+  <script defer src="gvolt-analytics.js?v=pets1"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><img src="assets/logo-gvolt-gv.webp" alt=""><span>GVolt <strong>3D</strong></span></a>
+    <nav class="nav-links" id="petNav" aria-label="Navegação principal">
+      <a href="index.html">Início</a>
+      <a href="index.html#produtos">Produtos</a>
+      <a href="pets.html" class="active" aria-current="page">Pets</a>
+      <a href="personalizados.html">Personalizados</a>
+      <a href="#orcamento">Orçamento</a>
+    </nav>
+    <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="petNav">☰</button>
+  </header>
+
+  <main class="pets">
+    <section class="intro" aria-labelledby="petHeading">
+      <div class="intro-copy">
+        <p class="eyebrow">GVolt 3D &nbsp; / &nbsp; Pets</p>
+        <h1 id="petHeading">Seu pet em <span>miniatura.</span></h1>
+        <p class="lead">A patinha levantada, a orelha dobrada, as manchinhas no focinho. Conte o que torna seu pet único e a gente transforma suas fotos em uma peça pintada à mão.</p>
+        <div class="pet-actions">
+          <a class="btn btn-primary" href="#orcamento">Pedir orçamento</a>
+          <a class="btn btn-secondary" href="#galeria">Comparar fotos e peças</a>
+        </div>
+        <p class="specs">Cães e gatos <b>·</b> Cerca de 13 cm <b>·</b> Sob encomenda</p>
+      </div>
+      <figure class="duo">
+        <img src="assets/pets/dupla.webp" width="710" height="710" fetchpriority="high" alt="Miniaturas pintadas à mão dos cães Snoop e Apolo, cada um com o nome na base">
+      </figure>
+    </section>
+
+    <section id="galeria" class="gallery" aria-labelledby="galleryTitle">
+      <div class="gallery-pick">
+        <p class="eyebrow">Galeria de encomendas</p>
+        <h2 id="galleryTitle">Da foto à <span>miniatura</span></h2>
+        <p>Escolha um pet e arraste a divisória para ver os detalhes.</p>
+        <div class="pet-choices" role="group" aria-label="Escolha o pet">
+          <button type="button" data-pet="simba" aria-pressed="true"><img src="assets/pets/simba-mini.webp" loading="lazy" alt="">Simba</button>
+          <button type="button" data-pet="john" aria-pressed="false"><img src="assets/pets/john-mini.webp" loading="lazy" alt="">John</button>
+          <button type="button" data-pet="pandora" aria-pressed="false"><img src="assets/pets/pandora-mini.webp" loading="lazy" alt="">Pandora</button>
+          <button type="button" data-pet="apolo" aria-pressed="false"><img src="assets/pets/apolo-mini.webp" loading="lazy" alt="">Apolo</button>
+          <button type="button" data-pet="nuria" aria-pressed="false"><img src="assets/pets/nuria-mini.webp" loading="lazy" alt="">Nuria</button>
+          <button type="button" data-pet="snoop" aria-pressed="false"><img src="assets/pets/snoop-mini.webp" loading="lazy" alt="">Snoop</button>
+        </div>
+      </div>
+      <figure class="comparison">
+        <div class="compare-stage">
+          <img id="mini" src="assets/pets/simba-mini.webp" alt="Miniatura do Simba">
+          <img id="photo" src="assets/pets/simba-foto.webp" alt="Foto do Simba">
+          <span class="divider" aria-hidden="true"></span>
+          <input type="range" min="0" max="100" value="50" id="split" aria-label="Comparar foto e miniatura" aria-valuetext="50% da foto e 50% da miniatura">
+        </div>
+        <div class="compare-buttons" role="group" aria-label="Modo de visualização">
+          <button type="button" data-value="100">Foto</button>
+          <button type="button" data-value="50" aria-pressed="true">Comparar</button>
+          <button type="button" data-value="0">Miniatura</button>
+        </div>
+        <figcaption id="petNote" aria-live="polite">Simba · A patinha levantada e o brinquedo na base.</figcaption>
+      </figure>
+    </section>
+
+    <section class="process" aria-labelledby="processTitle">
+      <p class="eyebrow">Por trás da peça</p>
+      <h2 id="processTitle">Como <span>fazemos</span></h2>
+      <ol>
+        <li><h3>Suas referências</h3><p>Envie pelo WhatsApp fotos do rosto e do corpo. Mostre também a pose e os acessórios que você quer na peça.</p></li>
+        <li><h3>Modelagem e impressão</h3><p>Criamos o modelo digital a partir das fotos, ajustamos as formas e imprimimos a miniatura em camadas finas.</p></li>
+        <li><h3>Pintura à mão</h3><p>Preparamos a superfície e pintamos os olhos, as manchas e os detalhes da pelagem com base nas suas referências.</p></li>
+      </ol>
+    </section>
+
+    <section id="orcamento" class="order" aria-labelledby="orderTitle">
+      <div>
+        <p class="eyebrow">Orçamento sem compromisso</p>
+        <h2 id="orderTitle">Agora é a vez <span>do seu pet.</span></h2>
+        <p>Vamos combinar o valor e o prazo pelo WhatsApp. A pose, a pintura e os acessórios influenciam o orçamento.</p>
+        <a class="direct" href="https://wa.me/5519995325891?text=Ol%C3%A1%21%20Vi%20a%20p%C3%A1gina%20de%20pets%20da%20GVolt%203D%20e%20quero%20um%20or%C3%A7amento%20para%20uma%20miniatura." target="_blank" rel="noopener noreferrer">Prefiro falar direto no WhatsApp ↗</a>
+      </div>
+      <form id="petForm" target="_blank" action="https://wa.me/5519995325891" method="get" rel="noopener noreferrer" hidden>
+        <input type="hidden" id="message" name="text">
+        <label for="species">Qual é o seu pet?</label>
+        <select id="species" required>
+          <option value="">Escolha uma opção</option>
+          <option>Cachorro</option><option>Gato</option><option>Outro</option>
+        </select>
+        <label for="petName">Nome do pet <small>(opcional)</small></label>
+        <input type="text" id="petName" placeholder="Ex. Simba" maxlength="60">
+        <label for="detail">Qual detalhe não pode faltar? <small>(opcional)</small></label>
+        <textarea id="detail" rows="3" maxlength="500" placeholder="Uma manchinha, um brinquedo, aquela pose…"></textarea>
+        <p id="photoTip">A mensagem vai abrir no WhatsApp. Anexe as fotos na conversa e toque em enviar.</p>
+        <button class="btn btn-primary" type="submit" aria-describedby="photoTip">Continuar no WhatsApp ↗</button>
+        <p id="feedback" role="status"></p>
+      </form>
+    </section>
+
+    <section class="questions" aria-labelledby="faqTitle">
+      <h2 id="faqTitle">Dúvidas <span>frequentes</span></h2>
+      <details><summary>Quanto custa uma miniatura?</summary><p>O valor depende dos detalhes da pintura e da modelagem. <a href="#orcamento">Peça um orçamento</a> e envie suas referências pelo WhatsApp.</p></details>
+      <details><summary>Qual é o prazo de produção?</summary><p>Depende da complexidade da peça e da fila de encomendas. Se for um presente, informe a data desejada para confirmarmos a disponibilidade antes do pedido.</p></details>
+      <details><summary>Quais fotos devo mandar?</summary><p>Se puder, envie uma de frente, uma de perfil e outra das costas, com luz natural e sem filtros. Se tiver poucas fotos, mande as que tiver para avaliarmos juntos.</p></details>
+      <details><summary>Posso incluir o nome ou um acessório?</summary><p>Sim. Podemos avaliar o nome na base, uma coleira, uma bandana ou um brinquedo. Mostre o detalhe em uma das fotos para incluirmos no orçamento.</p></details>
+      <details><summary>A miniatura é uma réplica exata?</summary><p>As peças têm estilo levemente caricaturado. Usamos as fotos para reproduzir marcas, cores e expressões. A modelagem e a pintura artesanal podem variar.</p></details>
+    </section>
+  </main>
+  <footer class="footer"><div class="footer-brand"><img src="assets/logo-gvolt-gv.webp" alt="">GVolt <span>3D</span></div><a href="index.html#produtos">Ver catálogo</a></footer>
+</body>
+</html>

@@ -173,7 +173,7 @@
       }
     </style>
     <meta name="theme-color" content="#080e15" />
-      <link rel="stylesheet" href="gvolt-growth.css" />
+      <link rel="stylesheet" href="gvolt-growth.css?v=pets1" />
     <script defer src="gvolt-analytics.js"></script>
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="GVolt 3D" />
@@ -199,6 +199,7 @@
       <nav class="nav-links" aria-label="Navegação principal">
         <a href="#inicio">Início</a>
         <a href="#produtos">Produtos</a>
+        <a href="pets.html">Pets</a>
         <a href="personalizados.html">Personalizados</a>
         <a href="#contato">Contato</a>
       </nav>
@@ -243,6 +244,16 @@
             </a>
           </div>
         </div>
+      </section>
+
+      <section class="pets-feature" aria-label="Miniaturas de pets">
+        <img src="assets/pets/dupla.webp" loading="lazy" width="710" height="710" alt="Snoop e Apolo em miniaturas pintadas à mão">
+        <div>
+          <p class="eyebrow">GVolt 3D / Pets</p>
+          <h2>Seu pet em <span>miniatura</span></h2>
+          <p>Veja como transformamos fotos de cães e gatos em peças pintadas à mão.</p>
+        </div>
+        <a class="btn btn-primary" href="pets.html">Conhecer as miniaturas <span aria-hidden="true">→</span></a>
       </section>
 
       <section class="gv-benefits" id="sobre" aria-labelledby="gvBenefitsTitle">
@@ -704,7 +715,7 @@
           document.getElementById('campaign-description').textContent=c.description;
           document.getElementById('campaign-link').textContent=c.button_label;
           const url=String(c.button_url||'');
-          if(/^(?:https:\/\/|(?:sazonais|index|personalizados|product)\.html(?:[?#]|$)|#)/i.test(url)) document.getElementById('campaign-link').href=url;
+          if(/^(?:https:\/\/|(?:sazonais|index|personalizados|product|pets)\.html(?:[?#]|$)|#)/i.test(url)) document.getElementById('campaign-link').href=url;
           document.getElementById('active-campaign').hidden=false;
         }catch(e){ console.warn('Campanhas indisponíveis',e); }
       }
