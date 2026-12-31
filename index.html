@@ -173,7 +173,7 @@
       }
     </style>
     <meta name="theme-color" content="#080e15" />
-      <link rel="stylesheet" href="gvolt-growth.css?v=pets1" />
+      <link rel="stylesheet" href="gvolt-growth.css?v=garden1" />
     <script defer src="gvolt-analytics.js"></script>
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="GVolt 3D" />
@@ -200,6 +200,7 @@
         <a href="#inicio">Início</a>
         <a href="#produtos">Produtos</a>
         <a href="pets.html">Pets</a>
+        <a href="garden.html">Garden</a>
         <a href="personalizados.html">Personalizados</a>
         <a href="#contato">Contato</a>
       </nav>
@@ -246,6 +247,7 @@
         </div>
       </section>
 
+      <div class="collections">
       <section class="pets-feature" aria-label="Miniaturas de pets">
         <img src="assets/pets/dupla.webp" loading="lazy" width="710" height="710" alt="Snoop e Apolo em miniaturas pintadas à mão">
         <div>
@@ -255,6 +257,16 @@
         </div>
         <a class="btn btn-primary" href="pets.html">Conhecer as miniaturas <span aria-hidden="true">→</span></a>
       </section>
+      <section class="pets-feature garden-feature" aria-label="GVolt Garden">
+        <img src="assets/garden/guardiao.webp" loading="lazy" width="718" height="898" alt="Cachepô Guardião do Bosque com folhagem rosada">
+        <div>
+          <p class="eyebrow">GVolt Garden</p>
+          <h2>Cachepôs para <span>suas plantas</span></h2>
+          <p>Conheça os modelos e peça um orçamento para o tamanho do seu vaso.</p>
+        </div>
+        <a class="btn btn-primary" href="garden.html">Ver a coleção <span aria-hidden="true">→</span></a>
+      </section>
+      </div>
 
       <section class="gv-benefits" id="sobre" aria-labelledby="gvBenefitsTitle">
         <div class="gv-benefits-header">
@@ -715,7 +727,7 @@
           document.getElementById('campaign-description').textContent=c.description;
           document.getElementById('campaign-link').textContent=c.button_label;
           const url=String(c.button_url||'');
-          if(/^(?:https:\/\/|(?:sazonais|index|personalizados|product|pets)\.html(?:[?#]|$)|#)/i.test(url)) document.getElementById('campaign-link').href=url;
+          if(/^(?:https:\/\/|(?:sazonais|index|personalizados|product|pets|garden)\.html(?:[?#]|$)|#)/i.test(url)) document.getElementById('campaign-link').href=url;
           document.getElementById('active-campaign').hidden=false;
         }catch(e){ console.warn('Campanhas indisponíveis',e); }
       }

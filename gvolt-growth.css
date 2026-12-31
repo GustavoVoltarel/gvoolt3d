@@ -47,3 +47,14 @@
 .pets-feature .btn{gap:10px;text-align:center}
 @media(max-width:850px){.pets-feature{grid-template-columns:126px 1fr;gap:16px;padding:16px}.pets-feature .btn{grid-column:1/-1}}
 @media(max-width:530px){.pets-feature{grid-template-columns:1fr}.pets-feature img{max-width:250px;justify-self:center}}
+
+.collections{width:min(1180px,calc(100% - 32px));margin:38px auto 52px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.collections .pets-feature{margin:0;width:100%;grid-template-columns:minmax(110px,31%) 1fr;gap:14px 20px;padding:18px}
+.collections .pets-feature img{grid-row:span 2;aspect-ratio:4/5;object-fit:cover;max-height:235px}
+.collections .pets-feature h2{font-size:clamp(1.5rem,2vw,1.9rem)}
+.collections .pets-feature .btn{grid-column:2;align-self:end;justify-self:start;padding:12px 16px}
+.collections .garden-feature{background:linear-gradient(120deg,#163427,#0b1a13);border-color:#345547}
+.collections .garden-feature :is(.eyebrow,h2 span){color:#bcf986}
+.collections .garden-feature .btn{color:#0b1a13;background:#bcf986;border-color:#bcf986}
+@media(max-width:960px){.collections{grid-template-columns:1fr}.collections .pets-feature{grid-template-columns:minmax(108px,25%) 1fr}.collections .pets-feature img{aspect-ratio:1}}
+@media(max-width:555px){.collections .pets-feature{grid-template-columns:32% 1fr;padding:14px;gap:14px}.collections .pets-feature img{grid-row:auto;aspect-ratio:4/5}.collections .pets-feature .btn{grid-column:1/-1;justify-self:stretch}}

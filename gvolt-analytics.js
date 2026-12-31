@@ -1,7 +1,7 @@
 /* GVOLT 3D — analytics sem cookies de rastreamento. Coleta opcional após consentimento. */
 (()=>{'use strict';
   const allowedTypes=new Set(['page_view','product_view','whatsapp_click','custom_quote_start','custom_quote_submit','pet_compare']);
-  const validPages=new Set(['index','product','personalizados','sazonais','pets']);
+  const validPages=new Set(['index','product','personalizados','sazonais','pets','garden']);
   const path=(location.pathname.split('/').pop()||'index.html').replace(/\.html$/,'');
   if(!validPages.has(path))return;
   const key='gvolt_analytics_consent_v1', sourceKey='gvolt_analytics_source_v1';
